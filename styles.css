@@ -1,0 +1,92 @@
+/* Sangam AI — Clean Editorial Design System */
+
+:root {
+  --bg-obsidian: #09090b;
+  --surface-glass: rgba(17, 17, 21, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}
+
+.ambient-top-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(58% 38% at 50% -6%, rgba(255, 90, 54, 0.11) 0%, rgba(255, 90, 54, 0) 70%),
+    radial-gradient(40% 34% at 85% 15%, rgba(34, 211, 238, 0.07) 0%, rgba(34, 211, 238, 0) 70%);
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+}
+
+@keyframes waveBar {
+  0%, 100% { height: 22%; }
+  50% { height: 96%; }
+}
+
+.wave-bar {
+  animation: waveBar 0.72s ease-in-out infinite;
+}
+
+@keyframes arrowFloat {
+  0%, 100% { transform: translateY(0px); opacity: 0.78; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+.sign-arrow-float {
+  animation: arrowFloat 1.6s ease-in-out infinite;
+}
+
+@keyframes sparkBurst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-26px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.click-spark-line {
+  animation: sparkBurst 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar, .sign-arrow-float {
+    animation: none !important;
+  }
+}
